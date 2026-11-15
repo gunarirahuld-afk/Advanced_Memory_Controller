@@ -1,67 +1,49 @@
-Advanced Memory Controller using Verilog HDL
-Overview
+# Memory Controller (Verilog)
 
-Designed and implemented an Advanced Memory Controller using Verilog HDL for memory read and write operations. The design was simulated using Icarus Verilog, verified with GTKWave, synthesized using Yosys, and analyzed through RTL schematic generation.
+A parameterised synchronous memory controller in Verilog: 64 × 32-bit storage with registered reads, a `read_valid` strobe and a `busy` flag.
 
-Features
-Memory read and write operations
-Address-based data access
-Synchronous control logic
-RTL simulation and waveform verification
-Yosys RTL synthesis
-RTL schematic generation
-Verification of multiple memory locations
-Simulation Result
-READ 1
-Address = 10
-Data    = deadbeef
-READ 1 TEST: PASS
+## Features
 
-READ 2
-Address = 25
-Data    = 12345678
-READ 2 TEST: PASS
+- Parameters: `ADDR_WIDTH` (6), `DATA_WIDTH` (32), `DEPTH` (64)
+- Synchronous write on `write_en`
+- Registered read on `read_en`, with `read_valid` high for one cycle
+- Synchronous active-high reset
 
-==========================================
-Advanced Memory Controller Test Complete
-==========================================
-RTL Synthesis
+## Files
 
-Yosys was used for RTL synthesis and design verification.
+| File | Description |
+|---|---|
+| `advanced_memory_controller.v` | RTL |
+| `tb_advanced_memory_controller.v` | Testbench (write/read at addresses 10 and 25) |
+| `advanced_memory_controller_synth.v` | Yosys netlist |
+| `advanced_memory_controller_schematic.png` | RTL schematic |
 
-Found and reported 0 problems.
-Synthesis Statistics
-22 wires
-316 wire bits
-9 public wires
-76 public wire bits
-9 ports
-76 port bits
-16 cells
-3 $dff
-1 $mem_v2
-12 $mux
-Verification
+## Run it
 
-GTKWave was used to analyze the generated VCD waveform and verify memory control, address, write-data, read-data, and read/write operation signals.
+```bash
+iverilog -o advanced_memory_sim advanced_memory_controller.v tb_advanced_memory_controller.v
+vvp advanced_memory_sim
+gtkwave advanced_memory_controller.vcd
+```
 
-Tools Used
+Expected output:
 
-Verilog HDL, Icarus Verilog, GTKWave, Yosys
+```text
+READ 1  Address = 10  Data = deadbeef  READ 1 TEST: PASS
+READ 2  Address = 25  Data = 12345678  READ 2 TEST: PASS
+```
 
-Project Structure
-Advanced_Memory_Controller/
-├── rtl/
-│   └── advanced_memory_controller.v
-├── tb/
-│   └── tb_advanced_memory_controller.v
-├── sim/
-│   ├── advanced_memory_controller.vcd
-│   ├── advanced_memory_controller_synth.v
-│   ├── advanced_memory_controller_schematic.dot
-│   └── advanced_memory_controller_schematic.png
-└── README.md
-Author
+## Synthesis (Yosys)
 
-Rahul D G
-Electronics and Communication Engineering
+0 problems reported by `check`. 16 cells: 3 `$dff`, 1 `$mem_v2`, 12 `$mux`.
+
+![RTL schematic](advanced_memory_controller_schematic.png)
+
+## Tools
+
+Verilog, Icarus Verilog, GTKWave, Yosys, Graphviz
+
+## Author
+
+**Rahul Dayanand Gunari**, B.E. Electronics & Communication, Sri Venkateshwara College of Engineering, Bengaluru
+[GitHub](https://github.com/gunarirahuld-afk) · gunarirahuld@gmail.com

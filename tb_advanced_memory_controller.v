@@ -36,7 +36,7 @@ module tb_advanced_memory_controller;
     always #5 clk = ~clk;
 
     initial begin
-        $dumpfile("sim/advanced_memory_controller.vcd");
+        $dumpfile("advanced_memory_controller.vcd");
         $dumpvars(0, tb_advanced_memory_controller);
     end
 
