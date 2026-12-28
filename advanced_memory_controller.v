@@ -29,13 +29,16 @@ module advanced_memory_controller #(
             busy       <= 1'b0;
 
             if (write_en) begin
-                memory[addr] <= write_data;
+                if (addr < DEPTH)
+                    memory[addr] <= write_data;
                 busy <= 1'b1;
             end
 
             if (read_en) begin
-                read_data  <= memory[addr];
-                read_valid <= 1'b1;
+                if (addr < DEPTH) begin
+                    read_data  <= memory[addr];
+                    read_valid <= 1'b1;
+                end
                 busy       <= 1'b1;
             end
         end

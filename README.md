@@ -4,7 +4,7 @@ A parameterised synchronous memory controller in Verilog: 64 × 32-bit storage w
 
 ## Features
 
-- Parameters: `ADDR_WIDTH` (6), `DATA_WIDTH` (32), `DEPTH` (64)
+- Parameters: `ADDR_WIDTH` (6), `DATA_WIDTH` (32), `DEPTH` (64); out-of-range accesses are ignored and do not assert `read_valid`
 - Synchronous write on `write_en`
 - Registered read on `read_en`, with `read_valid` high for one cycle
 - Synchronous active-high reset
@@ -14,14 +14,14 @@ A parameterised synchronous memory controller in Verilog: 64 × 32-bit storage w
 | File | Description |
 |---|---|
 | `advanced_memory_controller.v` | RTL |
-| `tb_advanced_memory_controller.v` | Testbench (write/read at addresses 10 and 25) |
+| `tb_advanced_memory_controller.v` | Self-checking testbench (valid reads and out-of-range access handling) |
 | `advanced_memory_controller_synth.v` | Yosys netlist |
 | `advanced_memory_controller_schematic.png` | RTL schematic |
 
 ## Run it
 
 ```bash
-iverilog -o advanced_memory_sim advanced_memory_controller.v tb_advanced_memory_controller.v
+iverilog -g2012 -o advanced_memory_sim advanced_memory_controller.v tb_advanced_memory_controller.v
 vvp advanced_memory_sim
 gtkwave advanced_memory_controller.vcd
 ```
